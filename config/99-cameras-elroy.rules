@@ -39,12 +39,19 @@
 #   usb-0:2.1.3            root port 2 -> internal hub port 1 -> hub port 3   LEFT
 #   usb-0:2.1.1            root port 2 -> internal hub port 1 -> hub port 1   RIGHT
 #
+# RE-MEASURED 2026-11-13 after the cart was rebuilt: the hub is now on the
+# Orin's internal hub port 2, cameras on hub ports 2 and 4; left identified by
+# covering it (it went dark, the other stayed lit):
+#
+#   usb-0:2.2.2            root port 2 -> internal hub port 2 -> hub port 2   LEFT
+#   usb-0:2.2.4            root port 2 -> internal hub port 2 -> hub port 4   RIGHT
+#
 # These encode YOUR HUB'S PORTS. Move a camera to a different hub port, or
 # the hub to a different Type-A port, and the path changes and the rule
 # silently stops matching. Check `ls -l /dev/cam_*` after any replug.
 
-SUBSYSTEM=="video4linux", ENV{ID_PATH}=="platform-3610000.usb-usb-0:2.1.3:1.0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", GROUP="video", MODE="0660", SYMLINK+="cam_left"
-SUBSYSTEM=="video4linux", ENV{ID_PATH}=="platform-3610000.usb-usb-0:2.1.1:1.0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", GROUP="video", MODE="0660", SYMLINK+="cam_right"
+SUBSYSTEM=="video4linux", ENV{ID_PATH}=="platform-3610000.usb-usb-0:2.2.2:1.0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", GROUP="video", MODE="0660", SYMLINK+="cam_left"
+SUBSYSTEM=="video4linux", ENV{ID_PATH}=="platform-3610000.usb-usb-0:2.2.4:1.0", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", GROUP="video", MODE="0660", SYMLINK+="cam_right"
 
 # The head RealSense needs no rule here: it is addressed by serial number
 # (836112060112), not a device path, so it can move ports freely. It may
